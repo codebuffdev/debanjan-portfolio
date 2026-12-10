@@ -14,11 +14,11 @@ const projects = [
 ];
 
 function App(){
-  if (window.location.pathname === '/projects/the-shape-of-information') return <TheShapeOfInformation />;
   const [menuOpen,setMenuOpen] = useState(false);
   const [active,setActive] = useState('All');
   const [selected,setSelected] = useState(null);
   const [emailCopied,setEmailCopied] = useState(false);
+  if (window.location.pathname === '/projects/the-shape-of-information') return <TheShapeOfInformation />;
   const filters=['All','Identity','Editorial','Digital','Campaign','Art direction','Research'];
   const visible=active==='All'?projects:projects.filter(p=>p.category===active);
   const closeMenu=()=>setMenuOpen(false);
