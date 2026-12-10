@@ -332,7 +332,7 @@ function App() {
 									<span>
 										Visual Communication · IIT Hyderabad
 									</span>
-									<span>2024 — 2026</span>
+									<span>2025 — 2027</span>
 								</div>
 							</div>
 						</div>
