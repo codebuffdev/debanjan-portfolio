@@ -210,7 +210,6 @@ function App() {
 					<HeroPortrait />
 					<div className="hero-kicker">
 						<span className="dot" /> AVAILABLE FOR SELECT PROJECTS{" "}
-						<span className="hero-year">2026 — 27</span>
 					</div>
 					<h1>
 						Designing
