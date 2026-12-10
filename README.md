@@ -20,10 +20,11 @@ npm run preview
 
 ## Personalise before publishing
 
-- Replace `debanjan.sinha@example.com` in `src/main.jsx` with your real email.
 - Replace LinkedIn and Behance URLs with your profile URLs.
-- Edit the `projects` array near the top of `src/main.jsx`: title, year, category, description and image.
-- Replace the six sample images with your own project images. The current images are remote Unsplash image URLs used as temporary visual placeholders.
+- Edit the `projects` array near the top of `src/main.jsx`: title, year, category, description, cover and pdf.
+- Put each project's cover image in `public/covers/` using the file names listed in `public/covers/README.txt`.
+- Put each project's PDF in `public/papers/` (Dhatu uses `public/dhatu-brand-design.pdf`).
+- The profile photo goes in `public/profile.jpg`.
 - Update the education dates if needed.
 - Add your actual CV and a resume link when ready.
 
