@@ -391,13 +391,6 @@ function App() {
 							>
 								LINKEDIN <MoveUpRight size={13} />
 							</a>
-							<a
-								href="https://www.behance.net/"
-								target="_blank"
-								rel="noreferrer"
-							>
-								BEHANCE <MoveUpRight size={13} />
-							</a>
 							<a href="mailto:sinhadebanjan77@gmail.com">
 								EMAIL <MoveUpRight size={13} />
 							</a>
