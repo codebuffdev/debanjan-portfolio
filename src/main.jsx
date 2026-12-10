@@ -16,7 +16,7 @@ const projects = [
 	{
 		id: "01",
 		cover: "/covers/01-dhatu.jpg",
-		pdf: "/papers/01-dhatu.pdf",
+		pdf: "/papers/dhatu-brand-design.pdf",
 		title: "Dhatu — Brand Identity",
 		type: "Craft · Packaging · Visual System",
 		year: "2026",
