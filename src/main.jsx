@@ -385,7 +385,7 @@ function App() {
 						</div>
 						<div className="social-links">
 							<a
-								href="https://www.linkedin.com/"
+								href="https://www.linkedin.com/in/debanjan-sinha-0b97881b9"
 								target="_blank"
 								rel="noreferrer"
 							>
