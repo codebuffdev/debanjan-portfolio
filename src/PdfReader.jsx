@@ -73,7 +73,11 @@ export default function PdfReader({ p, onClose }) {
         setDoc(d);
         setStatus('ready');
       })
-      .catch(() => !dead && setStatus('error'));
+      .catch((error) => {
+        if (dead) return;
+        console.error(`PDF.js could not render ${p.pdf}; using the browser PDF viewer.`, error);
+        setStatus('fallback');
+      });
     return () => { dead = true; task.destroy(); };
   }, [p.pdf]);
 
@@ -148,7 +152,7 @@ export default function PdfReader({ p, onClose }) {
         </div>
         <div className="rd-count">{status === 'ready' ? <><b>{String(page).padStart(2, '0')}</b> / {String(total).padStart(2, '0')}</> : ''}</div>
         <div className="rd-actions">
-          {status === 'ready' && <>
+          {(status === 'ready' || status === 'fallback') && <>
             <a href={p.pdf} download aria-label="Download PDF" title="Download PDF"><Download size={17} /></a>
             <button onClick={() => setStrip(!strip)} aria-label="Toggle page strip" title="Page strip" className={strip ? 'on' : ''}><PanelBottom size={17} /></button>
             <button onClick={toggleFull} aria-label="Fullscreen" title="Fullscreen (F)">{full ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button>
@@ -159,6 +163,12 @@ export default function PdfReader({ p, onClose }) {
       </header>
 
       {status === 'loading' && <div className="rd-state"><span className="rd-pulse" />LOADING PAPER… {progress > 0 && `${Math.round(progress * 100)}%`}</div>}
+      {status === 'fallback' && (
+        <div className="rd-native-viewer">
+          <iframe src={`${p.pdf}#toolbar=0&navpanes=0`} title={`${p.title} PDF`} />
+          <a href={p.pdf} target="_blank" rel="noreferrer">Open PDF in a new tab if it does not appear</a>
+        </div>
+      )}
       {status === 'error' && (
         <div className="rd-state rd-missing">
           <span>PAPER NOT ADDED YET</span>
