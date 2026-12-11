@@ -28,6 +28,12 @@
 .project-modal{width:min(1180px,100%)}
 .modal-placeholder code{font-family:'DM Mono',monospace;font-size:12px}
 
+/* Full-screen HTML flipbook viewer */
+.flipbook-reader{position:fixed;inset:0;z-index:40;background:#161614}
+.flipbook-reader iframe{display:block;width:100%;height:100%;border:0;background:#161614}
+.flipbook-close{position:absolute;top:10px;right:14px;z-index:10;width:38px;height:38px;border:1px solid #ffffff30;border-radius:50%;background:#161614cc;color:#f4f2ed;display:grid;place-items:center;cursor:pointer;opacity:.75;transition:opacity .2s,background .2s}
+.flipbook-close:hover{opacity:1;background:#34352f}
+
 /* Custom PDF reader */
 .reader{position:fixed;inset:0;z-index:40;background:#161614;color:#f4f2ed;display:flex;flex-direction:column;animation:rd-in .35s cubic-bezier(.2,.7,.2,1)}
 @keyframes rd-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}

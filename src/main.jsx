@@ -94,7 +94,7 @@ const projects = [
 	{
 		id: "07",
 		cover: "/covers/07-uncast.jpg",
-		pdf: "/papers/07-uncast.pdf",
+		flipbook: "/papers/07-uncast.html",
 		title: "UNCAST — The Trend Forecast",
 		type: "Graphic Design · AI-Assisted Visualisation · Editorial Design",
 		year: "",
