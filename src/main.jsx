@@ -91,6 +91,32 @@ const projects = [
 		description:
 			"A selection of industry work across research, product design and brand identity.",
 	},
+	{
+		id: "07",
+		cover: "/covers/07-uncast.jpg",
+		pdf: "/papers/07-uncast.pdf",
+		title: "UNCAST — The Trend Forecast",
+		type: "Graphic Design · AI-Assisted Visualisation · Editorial Design",
+		year: "",
+		category: "Graphic Design",
+		tone: "blue",
+		number: "07",
+		description:
+			"UNCAST — The Trend Forecast. Graphic Design, AI-Assisted Visualisation and Editorial Design.",
+	},
+	{
+		id: "08",
+		cover: "/covers/08-sanctuary.jpg",
+		pdf: "/papers/08-sanctuary.pdf",
+		title: "Sanctuary — Sensory Installation",
+		type: "UX Research · Experience Design · Emotional Well-being",
+		year: "",
+		category: "Experience Design",
+		tone: "green",
+		number: "08",
+		description:
+			"Sanctuary — Sensory Installation. UX Research, Experience Design and Emotional Well-being.",
+	},
 ];
 
 function ProjectCard({ p, i, onOpen }) {
@@ -98,7 +124,7 @@ function ProjectCard({ p, i, onOpen }) {
 	return (
 		<button
 			className={`project-card ${i % 2 === 1 ? "offset" : ""}`}
-			onClick={() => onOpen(p)}
+			onClick={() => onOpen({ ...p, total: projects.length })}
 		>
 			<div className={`project-image ${p.tone}`}>
 				{coverOk && (
@@ -121,7 +147,7 @@ function ProjectCard({ p, i, onOpen }) {
 					<h3>{p.title}</h3>
 					<p>{p.type}</p>
 				</div>
-				<span className="project-year">{p.year}</span>
+				{p.year && <span className="project-year">{p.year}</span>}
 			</div>
 		</button>
 	);
