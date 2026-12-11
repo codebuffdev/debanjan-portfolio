@@ -62,6 +62,7 @@ export default function PdfReader({ p, onClose }) {
   // load document
   useEffect(() => {
     let dead = false;
+    if (p.flipbook || !p.pdf) return;
     const task = pdfjs.getDocument(p.pdf);
     task.onProgress = ({ loaded, total }) => total && !dead && setProgress(loaded / total);
     task.promise
@@ -79,7 +80,7 @@ export default function PdfReader({ p, onClose }) {
         setStatus('fallback');
       });
     return () => { dead = true; task.destroy(); };
-  }, [p.pdf]);
+  }, [p.pdf, p.flipbook]);
 
   // body scroll lock
   useEffect(() => {
@@ -142,6 +143,15 @@ export default function PdfReader({ p, onClose }) {
     if (Math.abs(dx) > 50) go((c) => c + (dx < 0 ? 1 : -1));
     touch.current = null;
   };
+
+  if (p.flipbook) {
+    return (
+      <div className="flipbook-reader" role="dialog" aria-modal="true" aria-label={`${p.title} — flipbook`}>
+        <iframe src={p.flipbook} title={`${p.title} flipbook`} allowFullScreen />
+        <button className="flipbook-close" onClick={onClose} aria-label="Close flipbook" title="Close (Esc)"><X size={19} /></button>
+      </div>
+    );
+  }
 
   return (
     <div className="reader" ref={root} role="dialog" aria-modal="true" aria-label={`${p.title} — research paper`}>
