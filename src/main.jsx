@@ -117,6 +117,32 @@ const projects = [
 		description:
 			"Sanctuary — Sensory Installation. UX Research, Experience Design and Emotional Well-being.",
 	},
+	{
+		id: "09",
+		cover: "/covers/09-cardinal.jpg",
+		pdf: "/papers/09-cardinal.pdf",
+		title: "Cardinal — The Wearable Typeface",
+		type: "Typography · Jewelry Design · AI-Assisted Campaign Visualization",
+		year: "",
+		category: "Jewelry Design",
+		tone: "ochre",
+		number: "09",
+		description:
+			"A collection of statement pendants and earrings inspired by the Cardinal typeface, turning letterforms into wearable jewelry.",
+	},
+	{
+		id: "10",
+		cover: "/covers/10-aranya.jpg",
+		pdf: "/papers/10-aranya.pdf",
+		title: "ARANYA — The Modular Jewelry Collection",
+		type: "Trend Research · Jewelry Design · AI-Assisted Visualization",
+		year: "2026",
+		category: "Jewelry Design",
+		tone: "yellow",
+		number: "10",
+		description:
+			"A modular silver jewelry collection for GAHANE, reinterpreting Persian–Bengal visual heritage through contemporary jewelry.",
+	},
 ];
 
 function ProjectCard({ p, i, onOpen }) {
