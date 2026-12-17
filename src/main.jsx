@@ -82,14 +82,14 @@ const projects = [
 		id: "06",
 		cover: "/covers/06-industry-projects.jpg",
 		pdf: "/papers/06-industry-projects.pdf",
-		title: "Industry Projects — Design & Development",
-		type: "Research · Product Design · Brand Identity",
+		title: "Industry Works — Design Across Disciplines",
+		type: "Product Design · Fashion · Craft & Brand Development",
 		year: "2021–25",
 		category: "Industry",
 		tone: "yellow",
 		number: "06",
 		description:
-			"A selection of industry work across research, product design and brand identity.",
+			"Industry work for Duet Luxury, Dev R Nil, Biswa Bangla and Gahane — luxury accessories, apparel, craft revival, brand collateral and jewellery.",
 	},
 	{
 		id: "07",
