@@ -80,19 +80,6 @@ const projects = [
 	},
 	{
 		id: "06",
-		cover: "/covers/06-industry-projects.jpg",
-		pdf: "/papers/06-industry-projects.pdf",
-		title: "Industry Works — Design Across Disciplines",
-		type: "Product Design · Fashion · Craft & Brand Development",
-		year: "2021–25",
-		category: "Industry",
-		tone: "yellow",
-		number: "06",
-		description:
-			"Industry work for Duet Luxury, Dev R Nil, Biswa Bangla and Gahane — luxury accessories, apparel, craft revival, brand collateral and jewellery.",
-	},
-	{
-		id: "07",
 		cover: "/covers/07-uncast.jpg",
 		flipbook: "/papers/07-uncast.html",
 		title: "UNCAST — The Trend Forecast",
@@ -100,12 +87,12 @@ const projects = [
 		year: "",
 		category: "Graphic Design",
 		tone: "blue",
-		number: "07",
+		number: "06",
 		description:
 			"UNCAST — The Trend Forecast. Graphic Design, AI-Assisted Visualisation and Editorial Design.",
 	},
 	{
-		id: "08",
+		id: "07",
 		cover: "/covers/08-sanctuary.jpg",
 		pdf: "/papers/08-sanctuary.pdf",
 		title: "Sanctuary — Sensory Installation",
@@ -113,12 +100,12 @@ const projects = [
 		year: "",
 		category: "Experience Design",
 		tone: "green",
-		number: "08",
+		number: "07",
 		description:
 			"Sanctuary — Sensory Installation. UX Research, Experience Design and Emotional Well-being.",
 	},
 	{
-		id: "09",
+		id: "08",
 		cover: "/covers/09-cardinal.jpg",
 		pdf: "/papers/09-cardinal.pdf",
 		title: "Cardinal — The Wearable Typeface",
@@ -126,12 +113,12 @@ const projects = [
 		year: "",
 		category: "Jewelry Design",
 		tone: "ochre",
-		number: "09",
+		number: "08",
 		description:
 			"A collection of statement pendants and earrings inspired by the Cardinal typeface, turning letterforms into wearable jewelry.",
 	},
 	{
-		id: "10",
+		id: "09",
 		cover: "/covers/10-aranya.jpg",
 		pdf: "/papers/10-aranya.pdf",
 		title: "ARANYA — The Modular Jewelry Collection",
@@ -139,9 +126,22 @@ const projects = [
 		year: "2026",
 		category: "Jewelry Design",
 		tone: "yellow",
-		number: "10",
+		number: "09",
 		description:
 			"A modular silver jewelry collection for GAHANE, reinterpreting Persian–Bengal visual heritage through contemporary jewelry.",
+	},
+	{
+		id: "10",
+		cover: "/covers/06-industry-projects.jpg",
+		pdf: "/papers/06-industry-projects.pdf",
+		title: "Industry Works — Design Across Disciplines",
+		type: "Product Design · Fashion · Craft & Brand Development",
+		year: "2021–25",
+		category: "Industry",
+		tone: "yellow",
+		number: "10",
+		description:
+			"Industry work for Duet Luxury, Dev R Nil, Biswa Bangla and Gahane — luxury accessories, apparel, craft revival, brand collateral and jewellery.",
 	},
 ];
 
