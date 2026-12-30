@@ -1,0 +1,10 @@
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/covers/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/papers/web/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/papers/07-uncast/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/profile.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

@@ -9,6 +9,17 @@ import {
 	Plus,
 } from "lucide-react";
 const PdfReader = lazy(() => import("./PdfReader.jsx"));
+import media from "./media.json";
+import "@fontsource/dm-sans/latin-400.css";
+import "@fontsource/dm-sans/latin-500.css";
+import "@fontsource/dm-sans/latin-600.css";
+import "@fontsource/dm-sans/latin-700.css";
+import "@fontsource/dm-mono/latin-400.css";
+import "@fontsource/dm-mono/latin-500.css";
+import "@fontsource/playfair-display/latin-500.css";
+import "@fontsource/playfair-display/latin-600.css";
+import "@fontsource/playfair-display/latin-500-italic.css";
+import "@fontsource/playfair-display/latin-600-italic.css";
 import "./styles.css";
 
 // Covers: put each image in /public/covers/ with the file name below.
@@ -145,6 +156,22 @@ const projects = [
 	},
 ];
 
+// Serve the resized WebP covers made by `npm run optimize`; a cover that has none
+// yet falls back to the original file. Wide covers are cropped to the card height,
+// so the width the browser needs depends on the image ratio.
+function coverSources(cover) {
+	const m = media.covers[cover];
+	if (!m) return { src: cover };
+	const base = cover.replace("/covers/", "/covers/web/").replace(/\.\w+$/, "");
+	const phone = Math.round(Math.max(84, 105 * m.ratio));
+	const desktop = Math.round(Math.max(40, 37 * m.ratio));
+	return {
+		src: `${base}-${m.widths[1] ?? m.widths[0]}.webp`,
+		srcSet: m.widths.map((w) => `${base}-${w}.webp ${w}w`).join(", "),
+		sizes: `(max-width:700px) ${phone}vw, ${desktop}vw`,
+	};
+}
+
 function ProjectCard({ p, i, onOpen }) {
 	const [coverOk, setCoverOk] = useState(true);
 	return (
@@ -155,9 +182,10 @@ function ProjectCard({ p, i, onOpen }) {
 			<div className={`project-image ${p.tone}`}>
 				{coverOk && (
 					<img
-						src={p.cover}
-						alt={`${p.title} cover`}
 						loading="lazy"
+						decoding="async"
+						{...coverSources(p.cover)}
+						alt={`${p.title} cover`}
 						onError={() => setCoverOk(false)}
 					/>
 				)}
@@ -193,6 +221,7 @@ function HeroPortrait() {
 				<img
 					className="portrait-img"
 					src={src}
+					fetchPriority="high"
 					alt="Portrait of Debanjan Sinha"
 					onLoad={() => setLoaded(true)}
 					onError={() => {

@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import * as pdfjs from 'pdfjs-dist';
-import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { ChevronLeft, ChevronRight, Download, Maximize2, Minimize2, PanelBottom, X } from 'lucide-react';
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+import media from './media.json';
+
+// Papers with pre-rendered pages show one image at a time; anything else goes through PDF.js.
+const pageSrc = (pdf, n, suffix = '') =>
+  `/papers/web/${pdf.split('/').pop().replace(/\.pdf$/i, '')}/${String(n).padStart(2, '0')}${suffix}.webp`;
 
 async function paint(doc, n, targetCanvas, cssWidth, maxDpr = 2) {
   const page = await doc.getPage(n);
@@ -21,7 +23,7 @@ async function paint(doc, n, targetCanvas, cssWidth, maxDpr = 2) {
   targetCanvas.getContext('2d').drawImage(off, 0, 0);
 }
 
-function Thumb({ doc, n, ratio, active, onClick }) {
+function Thumb({ doc, src, n, ratio, active, onClick }) {
   const wrap = useRef(null);
   const canvas = useRef(null);
   const [seen, setSeen] = useState(false);
@@ -38,7 +40,7 @@ function Thumb({ doc, n, ratio, active, onClick }) {
   }, [active]);
   return (
     <button ref={wrap} className={active ? 'rd-thumb is-active' : 'rd-thumb'} style={{ aspectRatio: ratio }} onClick={onClick} aria-label={`Go to page ${n}`}>
-      <canvas ref={canvas} />
+      {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <canvas ref={canvas} />}
       <span>{String(n).padStart(2, '0')}</span>
     </button>
   );
@@ -49,11 +51,13 @@ export default function PdfReader({ p, onClose }) {
   const stage = useRef(null);
   const canvas = useRef(null);
   const touch = useRef(null);
+  const pre = media.papers[p.pdf];
   const [doc, setDoc] = useState(null);
-  const [status, setStatus] = useState('loading'); // loading | ready | error
+  const [shown, setShown] = useState(0); // pre-rendered page currently on screen
+  const [status, setStatus] = useState(pre ? 'ready' : 'loading'); // loading | ready | error
   const [progress, setProgress] = useState(0);
   const [page, setPage] = useState(1);
-  const [ratio, setRatio] = useState(780 / 540);
+  const [ratio, setRatio] = useState(pre?.ratio || 780 / 540);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const [strip, setStrip] = useState(true);
   const [full, setFull] = useState(false);
@@ -62,10 +66,15 @@ export default function PdfReader({ p, onClose }) {
   // load document
   useEffect(() => {
     let dead = false;
-    if (p.flipbook || !p.pdf) return;
-    const task = pdfjs.getDocument(p.pdf);
-    task.onProgress = ({ loaded, total }) => total && !dead && setProgress(loaded / total);
-    task.promise
+    let task;
+    if (p.flipbook || !p.pdf || pre) return;
+    import('./pdfEngine.js')
+      .then(({ openPdf }) => {
+        if (dead) return null;
+        task = openPdf(p.pdf);
+        task.onProgress = ({ loaded, total }) => total && !dead && setProgress(loaded / total);
+        return task.promise;
+      })
       .then(async (d) => {
         if (dead) return;
         const first = await d.getPage(1);
@@ -79,8 +88,8 @@ export default function PdfReader({ p, onClose }) {
         console.error(`PDF.js could not render ${p.pdf}; using the browser PDF viewer.`, error);
         setStatus('fallback');
       });
-    return () => { dead = true; task.destroy(); };
-  }, [p.pdf, p.flipbook]);
+    return () => { dead = true; task?.destroy(); };
+  }, [p.pdf, p.flipbook, pre]);
 
   // body scroll lock
   useEffect(() => {
@@ -97,13 +106,28 @@ export default function PdfReader({ p, onClose }) {
     return () => ro.disconnect();
   }, [status, strip]);
 
-  const total = doc?.numPages || 0;
+  const total = pre?.pages || doc?.numPages || 0;
   const go = useCallback((n) => setPage((cur) => Math.min(Math.max(1, typeof n === 'function' ? n(cur) : n), total || 1)), [total]);
 
   // fit page into stage
   const maxW = Math.max(box.w - 32, 0), maxH = Math.max(box.h - 32, 0);
   const fitW = Math.min(maxW, maxH * ratio);
   const fitH = fitW / ratio;
+
+  // show current page once decoded, then fetch its neighbours
+  useEffect(() => {
+    if (!pre) return;
+    let dead = false;
+    setRendering(true);
+    const load = (n) => Object.assign(new Image(), { src: pageSrc(p.pdf, n) });
+    load(page).decode().catch(() => {}).then(() => {
+      if (dead) return;
+      setShown(page);
+      setRendering(false);
+      [page + 1, page - 1, page + 2].forEach((n) => n >= 1 && n <= pre.pages && load(n));
+    });
+    return () => { dead = true; };
+  }, [pre, p.pdf, page]);
 
   // render current page
   useEffect(() => {
@@ -189,7 +213,9 @@ export default function PdfReader({ p, onClose }) {
       {status === 'ready' && <>
         <div className="rd-stage" ref={stage} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           <div className={rendering ? 'rd-page is-busy' : 'rd-page'} style={{ width: fitW, height: fitH }}>
-            <canvas ref={canvas} style={{ width: '100%', height: '100%' }} />
+            {pre
+              ? shown > 0 && <img src={pageSrc(p.pdf, shown)} alt={`Page ${shown} of ${total}`} draggable="false" style={{ width: '100%', height: '100%', display: 'block' }} />
+              : <canvas ref={canvas} style={{ width: '100%', height: '100%' }} />}
             <button className="rd-hit rd-prev" onClick={() => go((c) => c - 1)} disabled={page === 1} aria-label="Previous page"><span><ChevronLeft size={22} /></span></button>
             <button className="rd-hit rd-next" onClick={() => go((c) => c + 1)} disabled={page === total} aria-label="Next page"><span><ChevronRight size={22} /></span></button>
           </div>
@@ -197,7 +223,7 @@ export default function PdfReader({ p, onClose }) {
         {strip && (
           <div className="rd-strip">
             {Array.from({ length: total }, (_, i) => (
-              <Thumb key={i} doc={doc} n={i + 1} ratio={ratio} active={page === i + 1} onClick={() => go(i + 1)} />
+              <Thumb key={i} doc={doc} src={pre && pageSrc(p.pdf, i + 1, '-thumb')} n={i + 1} ratio={ratio} active={page === i + 1} onClick={() => go(i + 1)} />
             ))}
           </div>
         )}

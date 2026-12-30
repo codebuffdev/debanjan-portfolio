@@ -1,0 +1,129 @@
+{
+  "covers": {
+    "/covers/01-dhatu.jpg": {
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "ratio": 1.414
+    },
+    "/covers/02-tessellation.jpg": {
+      "widths": [
+        480,
+        800,
+        1024
+      ],
+      "ratio": 1
+    },
+    "/covers/03-cross-pollination.jpg": {
+      "widths": [
+        480,
+        800,
+        1127
+      ],
+      "ratio": 0.808
+    },
+    "/covers/04-talapatra-chitra.jpg": {
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "ratio": 1.473
+    },
+    "/covers/05-pehchaan.jpg": {
+      "widths": [
+        480,
+        800,
+        1200,
+        1254
+      ],
+      "ratio": 1
+    },
+    "/covers/06-industry-projects.jpg": {
+      "widths": [
+        480,
+        800,
+        1200,
+        1220
+      ],
+      "ratio": 1.013
+    },
+    "/covers/07-uncast.jpg": {
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "ratio": 1
+    },
+    "/covers/08-sanctuary.jpg": {
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "ratio": 2.61
+    },
+    "/covers/09-cardinal.jpg": {
+      "widths": [
+        480,
+        800,
+        853
+      ],
+      "ratio": 0.666
+    },
+    "/covers/10-aranya.jpg": {
+      "widths": [
+        480,
+        800,
+        1200,
+        1254
+      ],
+      "ratio": 1
+    }
+  },
+  "papers": {
+    "/papers/02-tessellation.pdf": {
+      "pages": 11,
+      "ratio": 0.6923
+    },
+    "/papers/03-cross-pollination.pdf": {
+      "pages": 54,
+      "ratio": 1.7778
+    },
+    "/papers/04-talapatra-chitra.pdf": {
+      "pages": 52,
+      "ratio": 1.4444
+    },
+    "/papers/05-pehchaan.pdf": {
+      "pages": 26,
+      "ratio": 0.707
+    },
+    "/papers/06-industry-projects.pdf": {
+      "pages": 22,
+      "ratio": 1.4444
+    },
+    "/papers/08-sanctuary.pdf": {
+      "pages": 16,
+      "ratio": 1.7778
+    },
+    "/papers/09-cardinal.pdf": {
+      "pages": 19,
+      "ratio": 1.4151
+    },
+    "/papers/10-aranya.pdf": {
+      "pages": 41,
+      "ratio": 0.6923
+    },
+    "/papers/dhatu-brand-design.pdf": {
+      "pages": 57,
+      "ratio": 1.4444
+    }
+  }
+}
